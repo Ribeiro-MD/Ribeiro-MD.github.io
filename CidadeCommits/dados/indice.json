@@ -1,0 +1,56 @@
+[
+ {
+  "id": "portefolio",
+  "nome": "Portefólio",
+  "repo": "Ribeiro-MD/Ribeiro-MD.github.io",
+  "commits": 92,
+  "ficheiros": 36,
+  "inicio": 1793713977,
+  "fim": 1795767879
+ },
+ {
+  "id": "maia",
+  "nome": "MAIA",
+  "repo": "Ribeiro-MD/ProjetoMAIA",
+  "commits": 13,
+  "ficheiros": 23,
+  "inicio": 1795378679,
+  "fim": 1795386032
+ },
+ {
+  "id": "wifimet",
+  "nome": "WifiMet",
+  "repo": "Ribeiro-MD/Wifimet",
+  "commits": 14,
+  "ficheiros": 57,
+  "inicio": 1795778180,
+  "fim": 1795789893
+ },
+ {
+  "id": "dmr-remote",
+  "nome": "DMR Remote",
+  "repo": "Ribeiro-MD/APP-ControladorMobileArchLinux",
+  "commits": 19,
+  "ficheiros": 29,
+  "inicio": 1794624339,
+  "fim": 1795737743
+ },
+ {
+  "id": "dmrcfstatus",
+  "nome": "DMRCFStatus",
+  "repo": "Ribeiro-MD/DMRCFStatus",
+  "commits": 19,
+  "ficheiros": 9,
+  "inicio": 1795265919,
+  "fim": 1795768591
+ },
+ {
+  "id": "hexium",
+  "nome": "Hexium",
+  "repo": "Ribeiro-MD/APP-Hexium",
+  "commits": 8,
+  "ficheiros": 60,
+  "inicio": 1794613608,
+  "fim": 1794616513
+ }
+]

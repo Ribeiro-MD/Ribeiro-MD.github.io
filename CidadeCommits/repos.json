@@ -1,0 +1,11 @@
+{
+  "_ajuda": "Lista dos repos que aparecem na cidade. 'mensagens': false esconde as mensagens dos commits (bom para repos privados). Depois de editar, corre: python3 CidadeCommits/gerar.py",
+  "repos": [
+    { "repo": "Ribeiro-MD/Ribeiro-MD.github.io", "nome": "Portefólio", "mensagens": true },
+    { "repo": "Ribeiro-MD/ProjetoMAIA", "nome": "MAIA", "mensagens": true },
+    { "repo": "Ribeiro-MD/Wifimet", "nome": "WifiMet", "mensagens": true },
+    { "repo": "Ribeiro-MD/APP-ControladorMobileArchLinux", "nome": "DMR Remote", "mensagens": true },
+    { "repo": "Ribeiro-MD/DMRCFStatus", "nome": "DMRCFStatus", "mensagens": true },
+    { "repo": "Ribeiro-MD/APP-Hexium", "nome": "Hexium", "mensagens": true }
+  ]
+}
