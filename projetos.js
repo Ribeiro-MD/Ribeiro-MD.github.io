@@ -337,6 +337,49 @@ window.PROJETOS = [
                 "u": "https://ribeiro-md.github.io/DMRCFStatus/"
               }
             ]
+          },
+          {
+            "nome": "Cidade de Commits",
+            "imagem": "img/capas/cidade-commits.webp",
+            "en": {
+              "nome": "Commit City",
+              "tag": "3D webapp",
+              "resumo": "My repos as a 3D city: every file is a building that grows with each commit.",
+              "detalhes": "Each repository is a district, each folder a block and each file a building. Height comes from how many commits touched the file and width from how many lines it has. Press play and watch the city grow commit by commit, with every changed building lighting up. A Python script reads the git history and generates the data.",
+              "funcionalidades": [
+                "Plays the whole history, commit by commit",
+                "Every repo at once or one at a time",
+                "Colours by file type",
+                "Hover a building to see the file, commits and lines",
+                "Renamed files keep their history",
+                "Python generator that also works with private repos"
+              ]
+            },
+            "tag": "Webapp 3D",
+            "resumo": "Os meus repos como uma cidade 3D: cada ficheiro é um prédio que cresce a cada commit.",
+            "detalhes": "Cada repositório é um bairro, cada pasta um quarteirão e cada ficheiro um prédio. A altura vem do número de commits que lhe mexeram e a largura das linhas que tem. Carregas no play e vês a cidade crescer commit a commit, com os prédios alterados a acender. Um script em Python lê o histórico do git e gera os dados.",
+            "funcionalidades": [
+              "Reproduz o histórico todo, commit a commit",
+              "Todos os repos juntos ou um de cada vez",
+              "Cores por tipo de ficheiro",
+              "Passa o rato num prédio para ver o ficheiro, os commits e as linhas",
+              "Ficheiros renomeados mantêm o histórico",
+              "Gerador em Python que funciona também com repos privados"
+            ],
+            "tech": [
+              "JavaScript",
+              "HTML",
+              "CSS",
+              "Python"
+            ],
+            "links": [
+              {
+                "t": "Testa aqui",
+                "u": "https://ribeiro-md.github.io/CidadeCommits/"
+              }
+            ],
+            "estado": "publicado",
+            "destaque": true
           }
         ]
       },
