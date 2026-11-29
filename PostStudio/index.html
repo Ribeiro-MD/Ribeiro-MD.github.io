@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Post Studio · RibeiroMD</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #1a0016;
+    --bg-alt: #230a1d;
+    --header: #2a0a24;
+    --card: #2b1025;
+    --border: #4a2040;
+    --text: #fff;
+    --muted: #d9bfd0;
+    --accent: #a8456a;
+    --accent-soft: #d9a0b4;
+    --ring: #c9779a;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; min-width: 0; }
+  body { font-family: "Open Sans", sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+  a { color: var(--accent-soft); text-decoration: none; }
+  a:hover { color: #fff; }
+  button, input, select, textarea { font: inherit; }
+  :focus-visible { outline: 2px solid var(--ring); outline-offset: 3px; }
+
+  header { background: var(--header); border-bottom: 1px solid rgba(255,255,255,.04); }
+  nav { max-width: 1100px; margin: 0 auto; padding: 0 24px; height: 64px; display: flex; align-items: center; justify-content: space-between; }
+  .logo { font-weight: 700; font-size: .95rem; color: #fff; }
+  .logo span { color: var(--accent); }
+  nav a.voltar { font-size: .85rem; }
+
+  main { max-width: 1100px; margin: 0 auto; padding: 36px 24px 60px; }
+  h1 { font-size: 1.8rem; margin-bottom: 4px; }
+  h1::before { content: "// "; color: var(--accent); font-family: ui-monospace, Menlo, monospace; }
+  .sub { color: var(--muted); margin-bottom: 28px; }
+
+  .grid { display: grid; grid-template-columns: minmax(0, 400px) minmax(0, 1fr); gap: 28px; align-items: start; }
+  form { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 22px; display: grid; gap: 16px; }
+  .campo { display: grid; gap: 6px; }
+  .campo > span { font-size: .85rem; font-weight: 600; color: var(--muted); }
+  .campo > span small { font-weight: 400; opacity: .75; }
+  input[type=text], textarea, select {
+    width: 100%; min-height: 42px; padding: 9px 12px; font-size: 1rem;
+    background: var(--bg); color: #fff; border: 1px solid var(--border); border-radius: 10px;
+  }
+  textarea { resize: vertical; }
+  input[type=text]:focus, textarea:focus, select:focus { border-color: var(--ring); outline: none; }
+  .dois { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+  .opcoes { display: flex; flex-wrap: wrap; gap: 6px; }
+  .opcoes label { position: relative; cursor: pointer; }
+  .opcoes input { position: absolute; opacity: 0; }
+  .opcoes span { display: block; padding: 7px 13px; border-radius: 8px; border: 1px solid var(--border); font-size: .88rem; color: var(--muted); }
+  .opcoes input:checked + span { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .opcoes input:focus-visible + span { outline: 2px solid var(--ring); outline-offset: 2px; }
+
+  .ficheiro { display: flex; align-items: center; gap: 10px; padding: 8px; border: 1px dashed var(--border); border-radius: 10px; cursor: pointer; color: var(--muted); font-size: .9rem; }
+  .ficheiro img { width: 42px; height: 42px; border-radius: 8px; object-fit: cover; background: var(--bg); }
+  .ficheiro img:not([src]) { visibility: hidden; width: 0; }
+  .ficheiro input { display: none; }
+  .ficheiro button { margin-left: auto; background: none; border: 0; color: var(--muted); font-size: 1.2rem; padding: 0 8px; cursor: pointer; }
+
+  .prints { display: flex; flex-wrap: wrap; gap: 8px; }
+  .print { position: relative; width: 70px; height: 70px; border-radius: 8px; overflow: hidden; border: 2px solid var(--border); cursor: pointer; opacity: .4; }
+  .print.on { border-color: var(--ring); opacity: 1; }
+  .print img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .print .n { position: absolute; left: 4px; top: 4px; background: var(--accent); color: #fff; font: 700 11px ui-monospace, monospace; padding: 0 5px; border-radius: 4px; }
+  .print .x { position: absolute; right: 3px; top: 3px; width: 20px; height: 20px; border: 0; border-radius: 4px; background: rgba(0,0,0,.6); color: #fff; font-size: 13px; line-height: 1; cursor: pointer; }
+  .mais { width: 70px; height: 70px; border: 2px dashed var(--border); border-radius: 8px; display: grid; place-items: center; color: var(--muted); font-size: 1.6rem; cursor: pointer; }
+  .mais input { display: none; }
+
+  .cores { display: flex; gap: 8px; align-items: center; }
+  .cor { width: 28px; height: 28px; border-radius: 50%; border: 2px solid var(--card); outline: 1px solid var(--border); cursor: pointer; }
+  input[type=color] { width: 34px; height: 34px; border: 1px solid var(--border); border-radius: 8px; background: none; cursor: pointer; padding: 2px; }
+
+  .preview { position: sticky; top: 20px; display: grid; gap: 14px; justify-items: center; }
+  .moldura { width: 100%; background: var(--bg-alt); border: 1px solid var(--border); border-radius: 16px; padding: 20px; display: flex; justify-content: center; }
+  canvas { max-width: 100%; max-height: 76vh; height: auto; border-radius: 6px; }
+  .botoes { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 11px 22px; border-radius: 10px; font-weight: 700; border: 1px solid var(--accent); background: var(--accent); color: #fff; cursor: pointer; transition: transform .15s, filter .15s; }
+  .btn:hover { transform: translateY(-2px); filter: brightness(1.1); }
+  .btn.ghost { background: transparent; border-color: var(--ring); }
+  .btn svg { width: 18px; height: 18px; }
+  .aviso { color: var(--muted); font-size: .8rem; }
+
+  dialog { margin: auto; background: var(--card); color: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 16px; max-width: 92vw; }
+  dialog::backdrop { background: rgba(0,0,0,.7); }
+  dialog img { display: block; max-height: 70vh; max-width: 100%; border-radius: 6px; margin-bottom: 10px; }
+  dialog p { color: var(--muted); font-size: .85rem; margin-bottom: 10px; }
+
+  @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } .preview { position: static; order: -1; } canvas { max-height: 62vh; } }
+  @media (max-width: 480px) { .dois { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <nav>
+    <a class="logo" href="../">Ribeiro<span>MD</span></a>
+    <a class="voltar" href="../#projetos">← Voltar ao portefólio</a>
+  </nav>
+</header>
+
+<main>
+  <h1>Post Studio</h1>
+  <p class="sub">Monta o post de um projeto para o Instagram e descarrega a imagem.</p>
+
+  <div class="grid">
+    <form id="f" autocomplete="off">
+      <div class="campo"><span>Formato</span>
+        <div class="opcoes">
+          <label><input type="radio" name="formato" value="story" checked><span>Reels 9:16</span></label>
+          <label><input type="radio" name="formato" value="post"><span>Post 4:5</span></label>
+          <label><input type="radio" name="formato" value="quadrado"><span>1:1</span></label>
+        </div>
+      </div>
+
+      <div class="dois">
+        <label class="campo"><span>Tipo</span>
+          <select name="tipo">
+            <option>Mod Fabric</option><option>App Android</option><option>Plugin Paper</option>
+            <option>Webapp</option><option>Site</option><option>Jogo</option><option>App Linux</option>
+          </select>
+        </label>
+        <label class="campo"><span>Selo <small>(opcional)</small></span><input type="text" name="selo" placeholder="Novo, Update…"></label>
+      </div>
+      <label class="campo"><span>Nome</span><input type="text" name="nome"></label>
+      <label class="campo"><span>Versões <small>separadas por vírgulas</small></span><input type="text" name="versoes"></label>
+      <label class="campo"><span>Descrição</span><textarea name="desc" rows="3"></textarea></label>
+      <label class="campo"><span>Funcionalidades <small>uma por linha</small></span><textarea name="funcs" rows="4"></textarea></label>
+
+      <div class="campo"><span>Ícone</span>
+        <label class="ficheiro"><img id="iconeVer" alt=""><span id="iconeNome">Escolher ícone</span><input type="file" id="icone" accept="image/*"><button type="button" id="iconeTirar" aria-label="Tirar ícone">×</button></label>
+      </div>
+
+      <div class="campo"><span>Prints <small>clica para usar/tirar · o número é a ordem</small></span>
+        <div class="prints" id="prints"><label class="mais" title="Adicionar prints">+<input type="file" id="printsInput" accept="image/*" multiple></label></div>
+      </div>
+      <div class="campo"><span>Como ficam os prints</span>
+        <div class="opcoes">
+          <label><input type="radio" name="estilo" value="topo"><span>No topo</span></label>
+          <label><input type="radio" name="estilo" value="cartao" checked><span>Cartão</span></label>
+          <label><input type="radio" name="estilo" value="grelha"><span>Grelha</span></label>
+          <label><input type="radio" name="estilo" value="telemovel"><span>Telemóvel</span></label>
+        </div>
+      </div>
+
+      <div class="dois">
+        <label class="campo"><span>Conta</span><input type="text" name="conta"></label>
+        <label class="campo"><span>Chamada</span><input type="text" name="chamada"></label>
+      </div>
+
+      <div class="dois">
+        <div class="campo"><span>Cor</span>
+          <div class="cores">
+            <button type="button" class="cor" style="background:#a8456a" data-c="#a8456a" aria-label="Rosa"></button>
+            <button type="button" class="cor" style="background:#6b5bd2" data-c="#6b5bd2" aria-label="Roxo"></button>
+            <button type="button" class="cor" style="background:#3f9a6e" data-c="#3f9a6e" aria-label="Verde"></button>
+            <input type="color" name="cor" value="#a8456a" aria-label="Outra cor">
+          </div>
+        </div>
+        <label class="campo"><span>Fundo</span>
+          <select name="fundo"><option value="vinho">Vinho</option><option value="preto">Preto</option><option value="claro">Claro</option></select>
+        </label>
+      </div>
+    </form>
+
+    <section class="preview">
+      <div class="moldura"><canvas id="c" width="1080" height="1920"></canvas></div>
+      <div class="botoes">
+        <button class="btn" id="baixar" type="button">Baixar imagem</button>
+        <button class="btn ghost" id="legenda" type="button"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Copiar legenda</span></button>
+      </div>
+      <p class="aviso">PNG em 1080 px. O texto fica guardado neste browser, as imagens não.</p>
+    </section>
+  </div>
+</main>
+
+<dialog id="janela">
+  <img id="janelaImg" alt="Post gerado">
+  <p>Botão direito (ou dedo pressionado) na imagem → Guardar imagem.</p>
+  <button class="btn ghost" type="button" onclick="this.closest('dialog').close()">Fechar</button>
+</dialog>
+
+<script>
+(function () {
+  var PADRAO = {
+    formato: "story", tipo: "Mod Fabric", selo: "Novo", nome: "DMR Container Search",
+    versoes: "Minecraft 1.21.11, Fabric, só no cliente",
+    desc: "Lembra-se do que tens em cada baú e destaca os que têm o item que procuras.",
+    funcs: "Guarda o conteúdo dos baús que abres\nProcura pelo nome do item\nContorno nos baús certos\nFunciona em qualquer servidor",
+    conta: "@devribeiromd", chamada: "Link na bio", cor: "#a8456a", fundo: "vinho", estilo: "cartao"
+  };
+  var RADIOS = ["formato", "estilo"];
+  var TAMANHOS = { story: [1080, 1920], post: [1080, 1350], quadrado: [1080, 1080] };
+  var ALTURA_PRINTS = { story: 620, post: 460, quadrado: 350 };
+  var FUNDOS = {
+    vinho: { bg: "#1a0016", texto: "#ffffff", fraco: "#d9bfd0", linha: "#4a2040" },
+    preto: { bg: "#0e0e0e", texto: "#ffffff", fraco: "#b5b5b5", linha: "#2c2c2c" },
+    claro: { bg: "#f6eef2", texto: "#1a0016", fraco: "#6b4a5e", linha: "#e0cdd7" }
+  };
+  var HASHTAGS = {
+    "Mod Fabric": "#minecraft #minecraftmods #fabricmc",
+    "Plugin Paper": "#minecraft #minecraftserver #papermc",
+    "App Android": "#android #kotlin #appdev",
+    "Webapp": "#webdev #javascript",
+    "Site": "#webdesign #webdev",
+    "Jogo": "#indiedev #gamedev #pixelart",
+    "App Linux": "#linux #archlinux"
+  };
+
+  var f = document.getElementById("f");
+  var c = document.getElementById("c");
+  var ctx = c.getContext("2d");
+  var icone = null;
+  var prints = [];
+  var escolhidos = [];
+  var proximoId = 0;
+
+  function ler() {
+    var o = {};
+    Object.keys(PADRAO).forEach(function (k) {
+      if (RADIOS.indexOf(k) >= 0) {
+        var r = f.querySelector("[name=" + k + "]:checked");
+        o[k] = r ? r.value : PADRAO[k];
+      } else {
+        o[k] = f.elements[k].value;
+      }
+    });
+    return o;
+  }
+  function preencher(o) {
+    Object.keys(o).forEach(function (k) {
+      if (RADIOS.indexOf(k) >= 0) {
+        var r = f.querySelector("[name=" + k + "][value='" + o[k] + "']");
+        if (r) r.checked = true;
+      } else if (f.elements[k]) {
+        f.elements[k].value = o[k];
+      }
+    });
+  }
+  var guardado = {};
+  try { guardado = JSON.parse(localStorage.getItem("postStudio") || "{}"); } catch (e) {}
+  preencher(Object.assign({}, PADRAO, guardado));
+
+  function caixa(x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+  function partir(texto, largura) {
+    var linhas = [];
+    texto.split("\n").forEach(function (par) {
+      var linha = "";
+      par.split(" ").forEach(function (p) {
+        var teste = linha ? linha + " " + p : p;
+        if (ctx.measureText(teste).width > largura && linha) { linhas.push(linha); linha = p; }
+        else linha = teste;
+      });
+      linhas.push(linha);
+    });
+    return linhas;
+  }
+  function cobrir(img, x, y, w, h) {
+    var r = Math.max(w / img.width, h / img.height);
+    var iw = img.width * r, ih = img.height * r;
+    ctx.save();
+    ctx.beginPath(); ctx.rect(x, y, w, h); ctx.clip();
+    ctx.imageSmoothingEnabled = img.width > 64;
+    ctx.drawImage(img, x + (w - iw) / 2, y + (h - ih) / 2, iw, ih);
+    ctx.restore();
+  }
+  function letra(peso, px, mono) {
+    return peso + " " + Math.round(px) + "px " + (mono ? "ui-monospace, Menlo, Consolas, monospace" : "'Open Sans', sans-serif");
+  }
+  function misturar(hex, alvo, t) {
+    var a = parseInt(hex.slice(1), 16), b = parseInt(alvo.slice(1), 16);
+    var r = Math.round((a >> 16 & 255) * (1 - t) + (b >> 16 & 255) * t);
+    var g = Math.round((a >> 8 & 255) * (1 - t) + (b >> 8 & 255) * t);
+    var bl = Math.round((a & 255) * (1 - t) + (b & 255) * t);
+    return "rgb(" + r + "," + g + "," + bl + ")";
+  }
+  function imagensEscolhidas() {
+    return escolhidos.map(function (id) {
+      var p = prints.find(function (x) { return x.id === id; });
+      return p && p.img;
+    }).filter(Boolean);
+  }
+
+  function desenharPrints(d, imgs, x, y, w, h, s, tema) {
+    var r = 18 * s;
+    if (d.estilo === "grelha") {
+      var n = Math.min(imgs.length, 4), g = 14 * s;
+      var celulas = n === 1 ? [[0, 0, 1, 1]]
+        : n === 2 ? [[0, 0, .5, 1], [.5, 0, .5, 1]]
+        : n === 3 ? [[0, 0, .6, 1], [.6, 0, .4, .5], [.6, .5, .4, .5]]
+        : [[0, 0, .5, .5], [.5, 0, .5, .5], [0, .5, .5, .5], [.5, .5, .5, .5]];
+      celulas.forEach(function (cel, i) {
+        var cx = cel[0], cy = cel[1], cw = cel[2], ch = cel[3];
+        var X = x + cx * w + (cx > 0 ? g / 2 : 0);
+        var Y = y + cy * h + (cy > 0 ? g / 2 : 0);
+        var W = cw * w - (cx > 0 ? g / 2 : 0) - (cx + cw < 1 ? g / 2 : 0);
+        var H = ch * h - (cy > 0 ? g / 2 : 0) - (cy + ch < 1 ? g / 2 : 0);
+        ctx.save(); caixa(X, Y, W, H, r); ctx.clip(); cobrir(imgs[i], X, Y, W, H); ctx.restore();
+      });
+      return;
+    }
+
+    if (d.estilo === "cartao") {
+      // o primeiro à frente, os outros espreitam atrás
+      var m = Math.min(imgs.length, 3), dx = 40 * s, dy = 30 * s;
+      var cw2 = w - (m - 1) * dx, ch2 = h - (m - 1) * dy;
+      for (var i = m - 1; i >= 0; i--) {
+        var X2 = x + i * dx, Y2 = y + (m - 1 - i) * dy;
+        ctx.save(); caixa(X2, Y2, cw2, ch2, r); ctx.clip(); cobrir(imgs[i], X2, Y2, cw2, ch2);
+        if (i > 0) { ctx.fillStyle = tema.bg; ctx.globalAlpha = .45; ctx.fillRect(X2, Y2, cw2, ch2); }
+        ctx.restore();
+        caixa(X2, Y2, cw2, ch2, r); ctx.strokeStyle = tema.linha; ctx.lineWidth = 3 * s; ctx.stroke();
+      }
+      return;
+    }
+
+    // telemóvel
+    var k = Math.min(imgs.length, 3), esp = 30 * s;
+    var th = h, tw = th * 0.47;
+    if (k * tw + (k - 1) * esp > w) { tw = (w - (k - 1) * esp) / k; th = tw / 0.47; }
+    var tx = x + (w - (k * tw + (k - 1) * esp)) / 2, ty = y + (h - th) / 2, b = tw * 0.035;
+    for (var j = 0; j < k; j++) {
+      caixa(tx, ty, tw, th, tw * 0.14); ctx.fillStyle = "#0a0a0a"; ctx.fill();
+      ctx.save(); caixa(tx + b, ty + b, tw - b * 2, th - b * 2, tw * 0.115); ctx.clip();
+      cobrir(imgs[j], tx + b, ty + b, tw - b * 2, th - b * 2); ctx.restore();
+      caixa(tx + tw * 0.4, ty + b + tw * 0.03, tw * 0.2, tw * 0.055, tw * 0.03); ctx.fillStyle = "#0a0a0a"; ctx.fill();
+      tx += tw + esp;
+    }
+  }
+
+  // devolve onde acaba o conteúdo; só pinta com pintar = true
+  function montar(d, s, pintar) {
+    var tam = TAMANHOS[d.formato], W = tam[0], H = tam[1], P = 84, largura = W - P * 2;
+    var tema = FUNDOS[d.fundo] || FUNDOS.vinho;
+    var cor = d.cor, corSuave = d.fundo === "claro" ? cor : misturar(cor, "#ffffff", .45);
+    var imgs = imagensEscolhidas();
+    var y;
+
+    if (pintar) { ctx.fillStyle = tema.bg; ctx.fillRect(0, 0, W, H); }
+
+    if (d.estilo === "topo" && imgs[0]) {
+      var alt = Math.round(H * (d.formato === "story" ? .4 : d.formato === "post" ? .36 : .32));
+      if (pintar) {
+        cobrir(imgs[0], 0, 0, W, alt);
+        var esbate = ctx.createLinearGradient(0, alt * .5, 0, alt);
+        esbate.addColorStop(0, "rgba(0,0,0,0)");
+        esbate.addColorStop(1, tema.bg);
+        ctx.fillStyle = esbate; ctx.fillRect(0, 0, W, alt + 1);
+      }
+      y = alt - 90 * s;
+    } else {
+      y = (d.formato === "story" ? 170 : 90) * s;
+    }
+
+    // ícone e tipo
+    var ic = 176 * s;
+    if (pintar) {
+      caixa(P, y, ic, ic, 36 * s);
+      ctx.fillStyle = cor; ctx.fill();
+      if (icone) {
+        ctx.save(); caixa(P, y, ic, ic, 36 * s); ctx.clip(); cobrir(icone, P, y, ic, ic); ctx.restore();
+      } else {
+        ctx.fillStyle = "#fff"; ctx.font = letra(800, 96 * s);
+        ctx.textAlign = "center"; ctx.textBaseline = "middle";
+        ctx.fillText((d.nome.trim()[0] || "?").toUpperCase(), P + ic / 2, y + ic / 2 + 4 * s);
+        ctx.textAlign = "left";
+      }
+      var lx = P + ic + 36 * s;
+      ctx.textBaseline = "alphabetic";
+      ctx.font = letra(700, 30 * s, true);
+      ctx.fillStyle = corSuave;
+      var tipoY = d.selo.trim() ? y + ic / 2 - 14 * s : y + ic / 2 + 10 * s;
+      ctx.fillText("// " + d.tipo.toLowerCase(), lx, tipoY);
+      if (d.selo.trim()) {
+        ctx.font = letra(700, 28 * s);
+        var sw = ctx.measureText(d.selo.trim()).width + 30 * s;
+        caixa(lx, y + ic / 2 + 8 * s, sw, 48 * s, 8 * s); ctx.fillStyle = cor; ctx.fill();
+        ctx.fillStyle = "#fff"; ctx.fillText(d.selo.trim(), lx + 15 * s, y + ic / 2 + 42 * s);
+      }
+    }
+    y += ic + 60 * s;
+
+    // nome
+    ctx.font = letra(800, 90 * s);
+    var nl = partir(d.nome || "Nome do projeto", largura), nlh = 96 * s;
+    if (pintar) { ctx.fillStyle = tema.texto; nl.forEach(function (l, i) { ctx.fillText(l, P, y + nlh * .8 + i * nlh); }); }
+    y += nl.length * nlh + 18 * s;
+
+    // versões
+    var versoes = d.versoes.split(",").map(function (t) { return t.trim(); }).filter(Boolean).join("  ·  ");
+    if (versoes) {
+      ctx.font = letra(400, 30 * s, true);
+      var vl = partir(versoes, largura), vlh = 42 * s;
+      if (pintar) { ctx.fillStyle = tema.fraco; vl.forEach(function (l, i) { ctx.fillText(l, P, y + 30 * s + i * vlh); }); }
+      y += vl.length * vlh + 40 * s;
+    }
+
+    // prints
+    if (d.estilo !== "topo" && imgs.length) {
+      var ph = ALTURA_PRINTS[d.formato] * s;
+      if (pintar) desenharPrints(d, imgs, P, y, largura, ph, s, tema);
+      y += ph + 50 * s;
+    }
+
+    // descrição
+    if (d.desc.trim()) {
+      ctx.font = letra(400, 40 * s);
+      var dl = partir(d.desc.trim(), largura), dlh = 58 * s;
+      if (pintar) { ctx.fillStyle = tema.fraco; dl.forEach(function (l, i) { ctx.fillText(l, P, y + 40 * s + i * dlh); }); }
+      y += dl.length * dlh + 34 * s;
+    }
+
+    // funcionalidades
+    var funcs = d.funcs.split("\n").map(function (t) { return t.trim(); }).filter(Boolean);
+    ctx.font = letra(600, 38 * s);
+    var recuo = 44 * s, flh = 52 * s;
+    funcs.forEach(function (t) {
+      var fl = partir(t, largura - recuo);
+      if (pintar) {
+        ctx.fillStyle = cor; ctx.fillRect(P, y + 22 * s, 20 * s, 5 * s);
+        ctx.fillStyle = tema.texto;
+        fl.forEach(function (l, i) { ctx.fillText(l, P + recuo, y + 38 * s + i * flh); });
+      }
+      y += fl.length * flh + 14 * s;
+    });
+
+    // rodapé, mais acima no 9:16 para não ficar debaixo dos botões do Reels
+    var base = d.formato === "story" ? 300 : P;
+    var ry = H - base - 60;
+    if (pintar) {
+      ctx.fillStyle = tema.linha; ctx.fillRect(P, ry, largura, 2);
+      ctx.font = letra(700, 38);
+      ctx.fillStyle = tema.texto; ctx.fillText(d.conta, P, ry + 62);
+      if (d.chamada.trim()) {
+        ctx.font = letra(600, 34);
+        ctx.fillStyle = corSuave; ctx.textAlign = "right";
+        ctx.fillText(d.chamada.trim() + " →", W - P, ry + 62);
+        ctx.textAlign = "left";
+      }
+    }
+    return { fim: y, limite: ry - 30 };
+  }
+
+  function desenhar() {
+    var d = ler(), tam = TAMANHOS[d.formato];
+    if (c.width !== tam[0] || c.height !== tam[1]) { c.width = tam[0]; c.height = tam[1]; }
+    var s = 1;
+    for (var i = 0; i < 20; i++) {
+      var r = montar(d, s, false);
+      if (r.fim <= r.limite || s < .5) break;
+      s -= .04;
+    }
+    montar(d, s, true);
+    try { localStorage.setItem("postStudio", JSON.stringify(d)); } catch (e) {}
+  }
+
+  var pedido = 0;
+  function redesenhar() { cancelAnimationFrame(pedido); pedido = requestAnimationFrame(desenhar); }
+  f.addEventListener("input", redesenhar);
+  f.addEventListener("change", redesenhar);
+  f.addEventListener("submit", function (e) { e.preventDefault(); });
+
+  document.querySelectorAll(".cor").forEach(function (b) {
+    b.addEventListener("click", function () { f.elements.cor.value = b.dataset.c; redesenhar(); });
+  });
+
+  // ícone
+  var iconeInput = document.getElementById("icone");
+  iconeInput.addEventListener("change", function (e) {
+    e.stopPropagation();
+    var file = iconeInput.files[0];
+    if (!file) return;
+    var url = URL.createObjectURL(file), img = new Image();
+    img.onload = function () {
+      icone = img;
+      document.getElementById("iconeVer").src = url;
+      document.getElementById("iconeNome").textContent = file.name;
+      redesenhar();
+    };
+    img.src = url;
+  });
+  document.getElementById("iconeTirar").addEventListener("click", function (e) {
+    e.preventDefault(); e.stopPropagation();
+    icone = null; iconeInput.value = "";
+    document.getElementById("iconeVer").removeAttribute("src");
+    document.getElementById("iconeNome").textContent = "Escolher ícone";
+    redesenhar();
+  });
+
+  // prints
+  var lista = document.getElementById("prints"), printsInput = document.getElementById("printsInput");
+  function adicionar(ficheiros) {
+    Array.prototype.forEach.call(ficheiros, function (file) {
+      if (!file.type.startsWith("image/")) return;
+      var url = URL.createObjectURL(file), img = new Image(), id = ++proximoId;
+      img.onload = function () {
+        prints.push({ id: id, img: img, url: url });
+        if (escolhidos.length < 4) escolhidos.push(id);
+        mostrarPrints(); redesenhar();
+      };
+      img.src = url;
+    });
+  }
+  function mostrarPrints() {
+    lista.querySelectorAll(".print").forEach(function (el) { el.remove(); });
+    var mais = lista.querySelector(".mais");
+    prints.forEach(function (p) {
+      var ordem = escolhidos.indexOf(p.id);
+      var el = document.createElement("div");
+      el.className = "print" + (ordem >= 0 ? " on" : "");
+      el.tabIndex = 0;
+      el.setAttribute("role", "button");
+      el.setAttribute("aria-pressed", String(ordem >= 0));
+      var im = document.createElement("img"); im.src = p.url; im.alt = ""; el.appendChild(im);
+      if (ordem >= 0) { var n = document.createElement("span"); n.className = "n"; n.textContent = ordem + 1; el.appendChild(n); }
+      var x = document.createElement("button");
+      x.type = "button"; x.className = "x"; x.textContent = "×"; x.setAttribute("aria-label", "Apagar print");
+      x.addEventListener("click", function (e) {
+        e.stopPropagation();
+        prints = prints.filter(function (q) { return q !== p; });
+        escolhidos = escolhidos.filter(function (id) { return id !== p.id; });
+        URL.revokeObjectURL(p.url);
+        mostrarPrints(); redesenhar();
+      });
+      el.appendChild(x);
+      function alternar() {
+        escolhidos = ordem >= 0 ? escolhidos.filter(function (id) { return id !== p.id; }) : escolhidos.concat(p.id);
+        mostrarPrints(); redesenhar();
+      }
+      el.addEventListener("click", alternar);
+      el.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); alternar(); } });
+      lista.insertBefore(el, mais);
+    });
+  }
+  printsInput.addEventListener("change", function (e) { e.stopPropagation(); adicionar(printsInput.files); printsInput.value = ""; });
+  lista.addEventListener("dragover", function (e) { e.preventDefault(); });
+  lista.addEventListener("drop", function (e) { e.preventDefault(); adicionar(e.dataTransfer.files); });
+
+  // baixar
+  function nomeFicheiro(d) {
+    var base = (d.nome || "post").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+    return (base || "post") + "-" + d.formato + ".png";
+  }
+  var downloads = null;
+  var dentroDoClaude = !!(window.claude && window.claude.use);
+  if (dentroDoClaude) window.claude.use("downloads").then(function (x) { downloads = x; }).catch(function () {});
+
+  document.getElementById("baixar").addEventListener("click", function () {
+    desenhar();
+    var d = ler(), nome = nomeFicheiro(d);
+    c.toBlob(function (blob) {
+      if (!dentroDoClaude) {
+        var a = document.createElement("a");
+        a.href = URL.createObjectURL(blob); a.download = nome;
+        document.body.appendChild(a); a.click(); a.remove();
+        return;
+      }
+      var mostrar = function () {
+        document.getElementById("janelaImg").src = URL.createObjectURL(blob);
+        document.getElementById("janela").showModal();
+      };
+      if (downloads) downloads.save({ filename: nome, data: blob }).catch(mostrar);
+      else mostrar();
+    }, "image/png");
+  });
+
+  // legenda
+  document.getElementById("legenda").addEventListener("click", function (e) {
+    var d = ler(), span = e.currentTarget.querySelector("span");
+    var funcs = d.funcs.split("\n").map(function (t) { return t.trim(); }).filter(Boolean).map(function (t) { return "- " + t; }).join("\n");
+    var versoes = d.versoes.split(",").map(function (t) { return t.trim(); }).filter(Boolean).join(" · ");
+    var texto = [d.nome + (d.selo.trim() ? " (" + d.selo.trim().toLowerCase() + ")" : ""), d.desc.trim(), funcs, versoes, d.chamada.trim(),
+      (HASHTAGS[d.tipo] || "") + " #devlog"].filter(Boolean).join("\n\n");
+    navigator.clipboard.writeText(texto).then(function () { span.textContent = "Copiado"; }, function () { span.textContent = "Não deu para copiar"; });
+    setTimeout(function () { span.textContent = "Copiar legenda"; }, 1500);
+  });
+
+  desenhar();
+  if (document.fonts) {
+    Promise.all([document.fonts.load("800 90px 'Open Sans'"), document.fonts.load("400 40px 'Open Sans'"), document.fonts.load("600 38px 'Open Sans'")])
+      .then(desenhar).catch(function () {});
+  }
+})();
+</script>
+</body>
+</html>
