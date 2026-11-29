@@ -337,6 +337,43 @@ window.PROJETOS = [
                 "u": "https://ribeiro-md.github.io/DMRCFStatus/"
               }
             ]
+          },
+          {
+            "nome": "Post Studio",
+            "imagem": "img/capas/poststudio.webp",
+            "en": {
+              "tag": "Webapp",
+              "resumo": "Builds Instagram posts for my projects and downloads the image.",
+              "detalhes": "Fill in the project's name, versions, description and features, add the icon and a few screenshots, and the page draws the post. It all runs in the browser.",
+              "funcionalidades": [
+                "Reels 9:16, 4:5 and square formats",
+                "Several screenshots, in the order you pick",
+                "Four layouts for the screenshots: top, card, grid and phone",
+                "Accent colour and background to choose from",
+                "Downloads a 1080 px PNG and copies a ready caption"
+              ]
+            },
+            "tag": "Webapp",
+            "resumo": "Monta os posts dos meus projetos para o Instagram e descarrega a imagem.",
+            "detalhes": "Preenches o nome, as versões, a descrição e as funcionalidades do projeto, juntas o ícone e alguns prints, e a página desenha o post. Corre toda no browser.",
+            "funcionalidades": [
+              "Formatos Reels 9:16, 4:5 e quadrado",
+              "Vários prints, pela ordem que escolheres",
+              "Quatro formas de mostrar os prints: no topo, cartão, grelha e telemóvel",
+              "Cor de destaque e fundo à escolha",
+              "Descarrega o PNG em 1080 px e copia uma legenda pronta"
+            ],
+            "tech": [
+              "HTML",
+              "CSS",
+              "JavaScript"
+            ],
+            "links": [
+              {
+                "t": "Testa aqui",
+                "u": "https://ribeiro-md.github.io/PostStudio/"
+              }
+            ]
           }
         ]
       },
