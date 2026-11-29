@@ -10,10 +10,8 @@ Repo: Ribeiro-MD/Ribeiro-MD.github.io, ramo `main`.
 - `projetos.js`: `window.PROJETOS`, os dados dos cartões. O formato de cada entrada está
   explicado no comentário do topo. Para adicionar um projeto, copia uma entrada.
 - `img/`: fotos e logos; `img/capas/` para as capturas dos cartões.
-- Subpáginas de projetos web: `ASCIIartDMR/`, `CidadeCommits/`, `CurseForgeStats/`, `Deskstats/`,
+- Subpáginas de projetos web: `ASCIIartDMR/`, `CurseForgeStats/`, `Deskstats/`,
   `KBMacroWebPage/`, `Kick-Notifier-Web/`, `TwitterTweaks/`.
-- `CidadeCommits/gerar.py`: gera `CidadeCommits/dados/*.json` a partir de `repos.json`
-  (clona os repos com o `gh`). Corre-se com `python3 CidadeCommits/gerar.py`.
 
 ## Dados que vêm de fora (no JS do index)
 - Gráfico de contribuições: github-contributions-api.jogruber.de. Se falhar, a caixa fica escondida.
