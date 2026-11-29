@@ -442,7 +442,7 @@
     if (pintar) {
       ctx.fillStyle = tema.linha; ctx.fillRect(P, ry, largura, 2);
       ctx.font = letra(700, 38);
-      ctx.fillStyle = tema.texto; ctx.fillText(d.conta, P, ry + 62);
+      ctx.fillStyle = corSuave; ctx.fillText(d.conta, P, ry + 62);
       if (d.chamada.trim()) {
         ctx.font = letra(600, 34);
         ctx.fillStyle = corSuave; ctx.textAlign = "right";
